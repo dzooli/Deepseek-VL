@@ -1,3 +1,51 @@
+## DeepSeek-VL FastAPI Service
+
+This repository includes a FastAPI-based vision-language inference service in `app.py` . It is based on DeepSeek-VL.
+
+### Description
+
+`app.py` provides a REST API endpoint for multimodal (image + text) inference using DeepSeek-VL models. It loads a vision-language model and exposes a `/v1/vision-chat` endpoint that accepts an image and a prompt, returning the model's response. The service is designed for fast, real-world vision-language understanding tasks.
+
+**Key features:**
+* Loads DeepSeek-VL models (default: `deepseek-ai/deepseek-vl-7b-chat`)
+* Accepts image and text prompt via HTTP POST
+* Returns model-generated response
+* Optimized for speed and memory usage
+
+### Installation
+
+Ensure you have Python >= 3.8. Install dependencies:
+
+```bash
+pip install -e .
+
+# or
+
+uv sync
+```
+
+### Running the FastAPI Service
+
+You can launch the API server using [uvicorn](https://www.uvicorn.org/):
+
+```bash
+uvicorn app:app --port 8901
+```
+
+### Example API Usage
+
+Send an image and prompt to the API using `curl` :
+
+```bash
+curl -X POST "http://localhost:8901/v1/vision-chat" \
+  -F "prompt=What is in this image?" \
+  -F "image=@/path/to/your/image.png"
+```
+
+The response will be a JSON object with the model's output.
+
+---
+
 <!-- markdownlint-disable first-line-h1 -->
 <!-- markdownlint-disable html -->
 <!-- markdownlint-disable no-duplicate-header -->
@@ -9,28 +57,39 @@
 <div align="center">
 
   <a href="https://www.deepseek.com/" target="_blank">
+
     <img alt="Homepage" src="images/badge.svg" />
+
   </a>
   <a href="https://huggingface.co/spaces/deepseek-ai/DeepSeek-VL-7B" target="_blank">
+
     <img alt="Chat" src="https://img.shields.io/badge/🤖%20Chat-DeepSeek%20VL-536af5?color=536af5&logoColor=white" />
+
   </a>
   <a href="https://huggingface.co/deepseek-ai" target="_blank">
+
     <img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-DeepSeek%20AI-ffc107?color=ffc107&logoColor=white" />
+
   </a>
 
 </div>
 
-
 <div align="center">
 
   <a href="https://discord.gg/Tc7c45Zzu5" target="_blank">
+
     <img alt="Discord" src="https://img.shields.io/badge/Discord-DeepSeek%20AI-7289da?logo=discord&logoColor=white&color=7289da" />
+
   </a>
   <a href="images/qr.jpeg" target="_blank">
+
     <img alt="Wechat" src="https://img.shields.io/badge/WeChat-DeepSeek%20AI-brightgreen?logo=wechat&logoColor=white" />
+
   </a>
   <a href="https://twitter.com/deepseek_ai" target="_blank">
+
     <img alt="Twitter Follow" src="https://img.shields.io/badge/Twitter-deepseek_ai-white?logo=x&logoColor=white" />
+
   </a>
 
 </div>
@@ -38,13 +97,16 @@
 <div align="center">
 
   <a href="LICENSE-CODE">
+
     <img alt="Code License" src="https://img.shields.io/badge/Code_License-MIT-f5de53?&color=f5de53">
+
   </a>
   <a href="LICENSE-MODEL">
+
     <img alt="Model License" src="https://img.shields.io/badge/Model_License-Model_Agreement-f5de53?&color=f5de53">
+
   </a>
 </div>
-
 
 <p align="center">
   <a href="#3-model-downloads"><b>📥 Model Download</b></a> |
@@ -55,7 +117,6 @@
   <a href="https://huggingface.co/papers/2403.05525"><b>🤗 Huggingface Paper Link</b></a> |
   <a href="https://huggingface.co/spaces/deepseek-ai/DeepSeek-VL-7B"><b>👁️ Demo</b></a>
 </p>
-
 
 ## 1. Introduction
 
@@ -73,7 +134,6 @@ Haoyu Lu*, Wen Liu*, Bo Zhang**, Bingxuan Wang, Kai Dong, Bo Liu, Jingxiang Sun,
 <summary>✅ <b>2024-03-14</b>: Demo for DeepSeek-VL-7B available on <a href="https://huggingface.co/spaces/deepseek-ai/DeepSeek-VL-7B">Hugging Face</a>.</summary>
 <br>Check out the gradio demo of DeepSeek-VL-7B at <a href="https://huggingface.co/spaces/deepseek-ai/DeepSeek-VL-7B">https://huggingface.co/spaces/deepseek-ai/DeepSeek-VL-7B</a>. Experience its capabilities firsthand!
 </details>
-
 
 <details>
 <summary>✅ <b>2024-03-13</b>: Support DeepSeek-VL gradio demo.
@@ -102,8 +162,6 @@ permitted under these terms.
 | DeepSeek-VL-7B-base   | 4096            | [🤗 Hugging Face](https://huggingface.co/deepseek-ai/deepseek-vl-7b-base)   |
 | DeepSeek-VL-7B-chat   | 4096            | [🤗 Hugging Face](https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat)   |
 
-
-
 ## 4. Quick Start
 
 ### Installation
@@ -123,7 +181,6 @@ from transformers import AutoModelForCausalLM
 from deepseek_vl.models import VLChatProcessor, MultiModalityCausalLM
 from deepseek_vl.utils.io import load_pil_images
 
-
 # specify the path to the model
 model_path = "deepseek-ai/deepseek-vl-7b-chat"
 vl_chat_processor: VLChatProcessor = VLChatProcessor.from_pretrained(model_path)
@@ -133,6 +190,7 @@ vl_gpt: MultiModalityCausalLM = AutoModelForCausalLM.from_pretrained(model_path,
 vl_gpt = vl_gpt.to(torch.bfloat16).cuda().eval()
 
 ## single image conversation example
+
 conversation = [
     {
         "role": "User",
@@ -143,6 +201,7 @@ conversation = [
 ]
 
 ## multiple images (or in-context learning) conversation example
+
 # conversation = [
 #     {
 #         "role": "User",
@@ -188,6 +247,7 @@ print(f"{prepare_inputs['sft_format'][0]}", answer)
 ```
 
 ### CLI Chat
+
 ```bash
 python cli_chat.py --model_path "deepseek-ai/deepseek-vl-7b-chat"
 
@@ -196,11 +256,13 @@ python cli_chat.py --model_path "local model path"
 ```
 
 ### Gradio Demo
+
 ```bash
 pip install -e .[gradio]
 
 python deepseek_vl/serve/app_deepseek.py
 ```
+
 ![](./images/gradio_demo.png)
 
 Have Fun!
