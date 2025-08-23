@@ -1,3 +1,4 @@
+"""
 # Copyright (c) 2023-2024 DeepSeek.
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy of
@@ -16,7 +17,7 @@
 # COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 # IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 # CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
+"""
 # -*- coding: utf-8 -*-
 
 import argparse
@@ -135,9 +136,7 @@ def chat(args, tokenizer, vl_chat_processor, vl_gpt, generation_config):
                         image_file = input(
                             f"({cur_img_idx + 1}/{num_images}) Input the image file path: "
                         )
-                        image_file = (
-                            image_file.strip()
-                        )  # trim whitespaces around path, enables drop-in from for example Dolphin
+                        image_file = image_file.strip()  # trim whitespaces around path, enables drop-in from for example Dolphin
 
                     except KeyboardInterrupt:
                         print()
